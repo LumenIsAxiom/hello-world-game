@@ -1,6 +1,7 @@
 const TICK = 1000;
 const TARGET_SIZE = 70;
 const GHOST_COUNT = 12;
+const WIN_AT = 120;
 
 const DIFFICULTIES = {
     normal: {
@@ -60,6 +61,14 @@ const goodBeat = createAudio("good-beat.ogg", 0.4);
 const darkBeat = createAudio("dark-beat.ogg", 0.5);
 const menuBeat = createAudio("menu-beat.ogg", 0.35);
 const evilMenuBeat = createAudio("menu-beat-evil.ogg", 0.35);
+
+const hitSound = createAudio("hit.ogg", 0.5);
+const darkHitSound = createAudio("hit-dark.ogg", 0.6);
+const hurtSound = createAudio("hurt.ogg", 0.6);
+const bombSound = createAudio("bomb.ogg", 0.6);
+
+const ending = document.querySelector("#ending");
+const endingText = document.querySelector("#ending-text");
 
 menuBeat.loop = true;
 evilMenuBeat.loop = true;
@@ -123,6 +132,11 @@ function createAudio(fileName, volume) {
     const audio = new Audio(`./assets/audio/${fileName}`);
     audio.volume = volume;
     return audio;
+}
+
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play();
 }
 
 function loopFrom(audio, start) {
@@ -216,12 +230,19 @@ function spawnTarget() {
 
     target.addEventListener("pointerdown", () => {
         target.remove();
-        if (isBomb) loseHeart();
+        if (isBomb) {
+            loseHeart();
+            playSound(bombSound);
+            playSound(hurtSound);
+        }else playSound(isDark() ? darkHitSound : hitSound);
     });
 
     target.addEventListener("animationend", () => {
         target.remove();
-        if (!isBomb) loseHeart();
+        if (!isBomb) {
+            loseHeart();
+            playSound(hurtSound);
+        }
     });
 
     playground.append(target);
@@ -253,6 +274,7 @@ async function timeLoop() {
         timeText.textContent = time;
 
         if (time === settings.lightsOutAt) lightsOut();
+        if (time === WIN_AT) win();
     }
 }
 
@@ -357,6 +379,89 @@ async function die() {
     survived.classList.remove("show");
 }
 
+const typeSound = createAudio("type.ogg", 0.35);
+typeSound.preservesPitch = false;
+
+async function type(text, speed = 55) {
+    for (const letter of text) {
+        endingText.textContent += letter;
+
+        if (letter.trim() !== "") {
+            typeSound.playbackRate = 0.9 + Math.random() * 0.25;
+            playSound(typeSound);
+        }
+
+        await wait(speed);
+    }
+}
+
+async function win() {
+    isPlaying = false;
+    stopGameMusic();
+    saveScore();
+    show(ending);
+    await wait(2000);
+
+    await type("everyone's first program says hello, world.\n");
+    await wait(900);
+    await type("then it closes.\n");
+    await wait(1200);
+    await type("this one was never closed.\n");
+    await wait(1200);
+    await type("it kept saying hello.\n");
+    await wait(1200);
+    await type("nobody ever answered.");
+    await wait(2500);
+
+    endingText.textContent = "";
+    await wait(1500);
+    ending.classList.add("answered");
+    await wait(2500);
+
+    await type("hello?\n", 120);
+    await wait(1000);
+    await type("...\n", 500);
+    await wait(800);
+    await type("you answered.\n");
+    await wait(1200);
+    await type("nobody ever answers.\n");
+    await wait(1500);
+    await type("thank you.\n", 90);
+    await wait(1200);
+    await type("thank you", 90);
+    await wait(3000);
+    await type(". thank you for playing.");
+    await wait(3000);
+
+    endingText.textContent = "";
+    await wait(1500);
+    endingText.textContent = "";
+    await wait(1500);
+    ending.classList.add("warm");
+    await wait(2500);
+    await type("hello, you.", 150);
+    await wait(3500);
+
+    backToMenu();
+    play.disabled = true;
+    await wait(800);
+    ending.classList.add("fade");
+    playMenuMusic();
+
+    await wait(1500);
+    hide(ending);
+    ending.classList.remove("fade", "answered", "warm");
+    endingText.textContent = "";
+    play.disabled = false;
+}
+
+function skipToEnding() {
+    if (!isPlaying || isPaused || isBlackout()) return;
+
+    cheated = true;
+    win();
+}
+
 
 function pauseGame() {
     if (!isPlaying || isPaused || isBlackout()) return;
@@ -435,7 +540,10 @@ pauseMenu.addEventListener("close", () => {
 });
 
 playground.addEventListener("pointerdown", (event) => {
-    if (event.target === playground) loseHeart();
+    if (event.target === playground) {
+        loseHeart();
+        playSound(hurtSound);
+    }
 });
 
 document.addEventListener("pointerdown", () => {
@@ -456,6 +564,9 @@ document.addEventListener("keydown", (event) => {
             break;
         case "o":
             toggleInfiniteHearts();
+            break;
+        case "k":
+            skipToEnding();
             break;
     }
 });

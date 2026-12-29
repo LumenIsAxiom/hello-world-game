@@ -269,7 +269,7 @@ body {
 body.dark {
     background-image:
         linear-gradient(rgba(10, 6, 6, 0.7), rgba(10, 6, 6, 0.7)),
-        url("https://media1.tenor.com/m/4Sfa8mvt68AAAAAd/eye.gif");
+        url("./assets/images/eye.gif");
     background-size: cover;
     background-position: center;
 }
@@ -468,6 +468,78 @@ body.dark .game-target.bomb::before {
 
 body.dark #scores {
     font-family: "Courier New", monospace;
+}
+
+/* ---------- ending ---------- */
+#ending {
+    --end-bg: #000000;
+    --end-text: #8b9492;
+    --end-light: #1a2220;
+    --end-glow: transparent;
+
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    background: var(--end-bg);
+    color: var(--end-text);
+    transition: opacity 1.5s, background 2.5s, color 1.5s;
+}
+
+#ending.answered {
+    --end-bg: #03110a;
+    --end-text: #8dffb5;
+    --end-light: #8dffb5;
+    --end-glow: rgba(47, 224, 111, 0.45);
+}
+
+#ending.warm {
+    --end-bg: #a9c5c0;
+    --end-text: #1f3437;
+    --end-light: #f08a6c;
+    --end-glow: rgba(255, 244, 214, 0.9);
+}
+
+#ending.fade {
+    opacity: 0;
+}
+
+#ending p {
+    box-sizing: border-box;
+    width: min(700px, 90vw);
+    min-height: 9em;
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: 26px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+#cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+#light {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--end-light);
+    box-shadow: 0 0 30px 8px var(--end-glow), 0 0 140px 60px var(--end-glow);
+    transition: background 1.5s, box-shadow 2.5s;
+}
+
+@keyframes cursor-blink {
+    50% { opacity: 0; }
 }
 
 /* ---------- animations ---------- */
