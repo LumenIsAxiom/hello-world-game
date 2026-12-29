@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, World!</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <!-- Start screen -->
+    <div id="starter">
+        <h1 class="logo" aria-label="Hello, World!">
+            <span id="line1">Hello,</span><br>
+            W<span class="target"></span>rld<span id="punct">!</span>
+        </h1>
+
+        <div id="buttons">
+            <button id="play">Play</button>
+            <button id="how">How 2 Play</button>
+            <button id="difficulty">Difficulty</button>
+        </div>
+        <div id="scores">
+            <p>Best <span id="best-time">0</span>s</p>
+            <p>Last <span id="last-time">0</span>s</p>
+        </div>
+    </div>
+
+    <!-- Game screen -->
+    <div id="game" class="hidden">
+        <div id="ghosts">
+            <div id="floating-title">Hello, World!</div>
+        </div>
+
+        <div id="hud">
+            <span id="hearts">❤️❤️❤️❤️❤️</span>
+            <span id="time">0</span>
+            <button id="pause" aria-label="Pause">⏸</button>
+        </div>
+
+        <div id="playground"></div>
+    </div>
+
+    <!-- Black screens -->
+    <div id="blackout" class="hidden"></div>
+
+    <div id="goodbye" class="hidden">
+        <p id="goodbye-text">goodbye. world.</p>
+        <p id="survived">you lasted <span id="survived-time">0</span> seconds</p>
+    </div>
+
+    <!-- Pause menu -->
+    <dialog id="pause-menu">
+        <button id="resume">Resume</button>
+        <button id="restart">Restart</button>
+        <button id="quit">Main menu</button>
+    </dialog>
+
+    <!-- Tutorial menu -->
+    <dialog id="how-menu">
+        <h2>How 2 Play</h2>
+        <ul>
+            <li><img src="./assets/images/how-target.svg" alt=""> Click the rings.</li>
+            <li><img src="./assets/images/how-fading.svg" alt=""> Be fast enough! A ring that fades away costs a heart.</li>
+            <li><img src="./assets/images/how-bomb.svg" alt=""> Don't click the bombs. Let them fade.</li>
+            <li><img src="./assets/images/how-heart.svg" alt=""> You have 5 hearts. Clicking empty space costs one too.</li>
+            <li><img src="./assets/images/how-time.svg" alt=""> Survive as long as you can.</li>
+        </ul>
+        <button id="how-close">Got it</button>
+    </dialog>
+
+</body>
+</html>
