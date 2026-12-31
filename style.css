@@ -234,7 +234,64 @@ body {
     position: fixed;
     inset: 0;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: black;
+}
+
+#blackout-text {
+    margin: 0;
+    color: #8b9492;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 1.6vw;
+    white-space: nowrap;
+    opacity: 0;
+    animation:
+        noticed 5s linear forwards,
+        tremble 0.18s linear 2.5s infinite;
+}
+
+@keyframes noticed {
+    0%, 18% {
+        opacity: 0;
+        font-size: 1.6vw;
+    }
+    30% {
+        opacity: 0.3;
+    }
+    49.9% {
+        opacity: 0.45;
+        font-size: 2vw;
+        color: #8b9492;
+        text-shadow: none;
+    }
+    50% {
+        opacity: 1;
+        font-size: 10vw;
+        color: #b3141b;
+        text-shadow: 0 0 40px #b3141b, 6px 0 #1d4a4a;
+    }
+    100% {
+        opacity: 1;
+        font-size: 11.5vw;
+        color: #b3141b;
+        text-shadow: 0 0 80px #b3141b, 10px 0 #1d4a4a;
+    }
+}
+
+@keyframes tremble {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 3px); }
+    50% { transform: translate(4px, -4px); }
+    75% { transform: translate(-3px, -2px); }
+}
+
+@keyframes whisper {
+    0%, 25% { opacity: 0; }
+    45%, 80% { opacity: 0.7; }
+    90%, 100% { opacity: 0; }
 }
 
 #goodbye {
